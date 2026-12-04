@@ -3,6 +3,7 @@ import {
 	ArrowRight,
 	ArrowUpRight,
 	BarChart3,
+	Coffee,
 	Layers,
 	Palette,
 	Play,
@@ -499,6 +500,17 @@ export function LandingPage() {
 						<a href="#tour">Tour</a>
 						<a href="#features">Toolkit</a>
 						<Link to="/sign-up">Create your page</Link>
+						<a
+							href="https://buymeacoffee.com/nearbycoder"
+							target="_blank"
+							rel="noreferrer"
+						>
+							<Coffee
+								className="mr-1.5 inline size-3.5 align-[-2px]"
+								aria-hidden="true"
+							/>
+							Buy me a coffee
+						</a>
 						<a href="#hero-title">Back to top ↑</a>
 					</nav>
 				</div>
