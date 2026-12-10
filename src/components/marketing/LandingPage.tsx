@@ -16,7 +16,6 @@ import { ThemeSwitcher, ThemeToggleButton } from "#/components/ThemeToggle";
 import { authClient } from "#/lib/auth-client";
 import { featureGroups } from "./features";
 import { ProductDemo } from "./ProductDemo";
-import "./marketing.css";
 
 const marqueeItems = [
 	"Portfolios",

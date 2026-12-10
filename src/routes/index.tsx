@@ -1,5 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { lazy, Suspense } from "react";
+import marketingCss from "#/components/marketing/marketing.css?url";
+import profilePrintCss from "#/components/profile/public-print.css?url";
+import profileCss from "#/components/profile/public-profile.css?url";
 import { getCustomDomainPage } from "#/lib/custom-domain-page";
 import { serializeJsonLd } from "#/lib/security";
 import { toAbsoluteUrl } from "#/lib/site-url";
@@ -37,7 +40,11 @@ export const Route = createFileRoute("/")({
 					},
 					{ name: "twitter:card", content: "summary_large_image" },
 				],
-				links: [{ rel: "canonical", href: url }],
+				links: [
+					{ rel: "canonical", href: url },
+					{ rel: "stylesheet", href: profileCss },
+					{ rel: "stylesheet", href: profilePrintCss },
+				],
 			};
 		}
 
@@ -91,7 +98,10 @@ export const Route = createFileRoute("/")({
 					children: serializeJsonLd(structuredData),
 				},
 			],
-			links: [{ rel: "canonical", href: pageUrl }],
+			links: [
+				{ rel: "canonical", href: pageUrl },
+				{ rel: "stylesheet", href: marketingCss },
+			],
 		};
 	},
 	component: SiteIndex,
