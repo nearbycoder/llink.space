@@ -4,6 +4,24 @@ import demo from "../src/components/marketing/demo-chapters.json" with {
 	type: "json",
 };
 
+test("homepage layout is styled on a fresh visit and refresh before hydration", async ({
+	page,
+}) => {
+	// Let inline React streaming scripts reveal the server-rendered content.
+	await page.route("**/*", (route) =>
+		route.request().resourceType() === "script"
+			? route.abort()
+			: route.continue(),
+	);
+	const hero = page.locator(".marketing-hero");
+	await page.goto("/", { waitUntil: "domcontentloaded" });
+	await expect(hero).toBeVisible();
+	await expect(hero).toHaveCSS("display", "grid");
+	await page.reload({ waitUntil: "domcontentloaded" });
+	await expect(hero).toBeVisible();
+	await expect(hero).toHaveCSS("display", "grid");
+});
+
 test("marketing guide includes all listed features and filters by category", async ({
 	page,
 }) => {
